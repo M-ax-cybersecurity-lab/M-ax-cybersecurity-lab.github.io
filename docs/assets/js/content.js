@@ -347,37 +347,101 @@ async function renderNews() {
   if (!mount) return;
   const news = await fetch("/content/news.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => d.news);
 
-  mount.innerHTML = news
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .map((n) => {
-      const titleInner = n.titleEn
-        ? `<span class="lang-text" data-ko="${escapeHtml(n.title)}" data-en="${escapeHtml(n.titleEn)}">${escapeHtml(n.title)}</span>`
-        : escapeHtml(n.title);
-      const titleHtml = n.link
-        ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">${titleInner}</a>`
-        : titleInner;
-      const contentHtml = n.contentEn
-        ? `<div class="news-content lang-text" data-ko="${escapeHtml(n.content)}" data-en="${escapeHtml(n.contentEn)}">${escapeHtml(n.content)}</div>`
-        : `<div class="news-content">${escapeHtml(n.content)}</div>`;
-      const toggle =
-        n.titleEn || n.contentEn
-          ? `<button type="button" class="lang-toggle" data-lang="ko">English</button>`
-          : "";
-      const imageHtml = n.image
-        ? `<a class="news-image" href="${escapeHtml(n.image)}" target="_blank" rel="noopener"><img src="${escapeHtml(n.image)}" alt="${escapeHtml(n.title)}" loading="lazy"></a>`
-        : "";
-      return `
-      <div class="news-item">
-        <div class="news-date">${escapeHtml(n.date)}</div>
-        <div class="news-body">
-          <div class="news-title">${titleHtml}</div>
-          ${contentHtml}
-          ${toggle}
-        </div>
-        ${imageHtml}
-      </div>`;
-    })
-    .join("");
+  // The list shows only date + title; each row links to news-detail.html.
+  // Items without an `id` fall back to their position in news.json (?i=).
+  const items = news
+    .map((n, i) => ({ n, href: newsDetailHref(n, i) }))
+    .sort((a, b) => new Date(b.n.date) - new Date(a.n.date));
+  const hasEn = items.some(({ n }) => n.titleEn);
+
+  mount.innerHTML = `
+    ${hasEn ? `<button type="button" class="lang-toggle news-list-toggle" data-lang="ko">English</button>` : ""}
+    <ul class="news-list">
+      ${items
+        .map(({ n, href }) => {
+          const titleInner = n.titleEn
+            ? `<span class="lang-text" data-ko="${escapeHtml(n.title)}" data-en="${escapeHtml(n.titleEn)}">${escapeHtml(n.title)}</span>`
+            : escapeHtml(n.title);
+          return `
+        <li>
+          <a class="news-row" href="${escapeHtml(href)}">
+            <span class="news-date">${escapeHtml(n.date)}</span>
+            <span class="news-title">${titleInner}</span>
+            <span class="news-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>`;
+        })
+        .join("")}
+    </ul>`;
+  wireLangToggles(mount);
+}
+
+function newsDetailHref(n, index) {
+  return n.id
+    ? `/news-detail.html?id=${encodeURIComponent(n.id)}`
+    : `/news-detail.html?i=${index}`;
+}
+
+async function renderNewsDetail() {
+  const mount = document.getElementById("news-detail-mount");
+  if (!mount) return;
+  const data = await fetch("/content/news.json", { cache: "no-cache" }).then((r) => r.json());
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const n = id !== null
+    ? data.news.find((item) => item.id === id)
+    : data.news[Number(params.get("i"))];
+
+  const langSpan = (tag, cls, ko, en) =>
+    en
+      ? `<${tag} class="${cls} lang-text" data-ko="${escapeHtml(ko)}" data-en="${escapeHtml(en)}">${escapeHtml(ko)}</${tag}>`
+      : `<${tag} class="${cls}">${escapeHtml(ko)}</${tag}>`;
+  const backHtml = `<a class="news-back" href="/news.html">${langSpan("span", "", data.newsBackLabel || "← 목록으로", data.newsBackLabelEn)}</a>`;
+
+  if (!n) {
+    mount.innerHTML = `<article class="news-detail">${langSpan("p", "news-detail-content", data.newsNotFound || "", data.newsNotFoundEn)}${backHtml}</article>`;
+    return;
+  }
+
+  document.title = `${n.title} | ${document.title.split("|").pop().trim()}`;
+  const hasEn = n.titleEn || n.contentEn;
+  const imageHtml = n.image
+    ? `<figure class="news-detail-figure">
+        <a href="${escapeHtml(n.image)}" target="_blank" rel="noopener"><img src="${escapeHtml(n.image)}" alt="${escapeHtml(n.title)}"></a>
+        ${langSpan("figcaption", "", data.newsImageHint || "", data.newsImageHintEn)}
+      </figure>`
+    : "";
+  const linkHtml = n.link
+    ? `<a class="btn news-detail-link" href="${escapeHtml(n.link)}" target="_blank" rel="noopener">${langSpan("span", "", data.newsLinkLabel || "Link", data.newsLinkLabelEn)}</a>`
+    : "";
+
+  // Optional `details`: [{label, labelEn, value, valueEn}] rendered as an aligned
+  // label/value table. A row may hold `items` (same shape) instead of `value`
+  // for a nested table, e.g. a program schedule.
+  const factsHtml = (rows) =>
+    `<dl class="news-facts">${rows
+      .map(
+        (r) => `<div class="news-fact">
+          ${langSpan("dt", "", r.label || "", r.labelEn)}
+          ${r.items ? `<dd>${factsHtml(r.items)}</dd>` : langSpan("dd", "", r.value || "", r.valueEn)}
+        </div>`
+      )
+      .join("")}</dl>`;
+  const detailsHtml = Array.isArray(n.details) && n.details.length
+    ? `<div class="news-detail-facts">${factsHtml(n.details)}</div>`
+    : "";
+
+  mount.innerHTML = `
+    <article class="news-detail">
+      <div class="news-detail-date">${escapeHtml(n.date)}</div>
+      ${langSpan("h1", "news-detail-title", n.title, n.titleEn)}
+      ${hasEn ? `<button type="button" class="lang-toggle" data-lang="ko">English</button>` : ""}
+      ${langSpan("div", "news-detail-content", n.content || "", n.contentEn)}
+      ${detailsHtml}
+      ${linkHtml}
+      ${imageHtml}
+      ${backHtml}
+    </article>`;
   wireLangToggles(mount);
 }
 
@@ -387,3 +451,4 @@ renderResearch();
 renderBenefits();
 renderPublications();
 renderNews();
+renderNewsDetail();

@@ -1,17 +1,203 @@
 {
   "newsEyebrow": "News",
   "newsTitle": "공지 및 소식",
+  "newsBackLabel": "← 목록으로",
+  "newsBackLabelEn": "← Back to list",
+  "newsLinkLabel": "관련 링크 바로가기",
+  "newsLinkLabelEn": "Related link",
+  "newsImageHint": "이미지를 클릭하면 원본 크기로 볼 수 있습니다.",
+  "newsImageHintEn": "Click the image to view it at full size.",
+  "newsNotFound": "해당 공지를 찾을 수 없습니다.",
+  "newsNotFoundEn": "The requested post could not be found.",
   "news": [
     {
+      "id": "2026-maritime-cyber-challenge",
+      "date": "2026-12-08",
+      "title": "제 1회 해사 사이버경진대회 개최 안내",
+      "titleEn": "The 1st Maritime Cyber Security Challenge",
+      "content": "국립한국해양대학교 해사정보보호특성화대학 사업단이 주최하는 「제 1회 해사 사이버경진대회」를 온라인 CTF로 개최합니다.",
+      "contentEn": "The KMOU Maritime Information Security Specialized University Program is hosting the 1st Maritime Cyber Security Challenge as an online CTF.",
+      "details": [
+        {
+          "label": "대회 일시",
+          "labelEn": "Date",
+          "value": "2026년 12월 12일(토) 09:00 – 12:00",
+          "valueEn": "Sat, Dec 12, 2026, 09:00 – 12:00"
+        },
+        {
+          "label": "대회 방식",
+          "labelEn": "Format",
+          "value": "온라인 CTF · 전 부문 2인 1팀",
+          "valueEn": "Online CTF · Teams of two in all divisions"
+        },
+        {
+          "label": "참가 부문",
+          "labelEn": "Divisions",
+          "items": [
+            {
+              "label": "초등부",
+              "labelEn": "Elementary",
+              "value": "초등학생 · 11:00 – 12:00 (1시간)",
+              "valueEn": "Elementary school students · 11:00 – 12:00 (1 hr)"
+            },
+            {
+              "label": "청소년부",
+              "labelEn": "Youth",
+              "value": "중·고등학생 · 09:00 – 11:00 (2시간)",
+              "valueEn": "Middle/high school students · 09:00 – 11:00 (2 hrs)"
+            },
+            {
+              "label": "대학부",
+              "labelEn": "University",
+              "value": "한국해양대학교 재학생 · 09:00 – 12:00 (3시간)",
+              "valueEn": "KMOU students · 09:00 – 12:00 (3 hrs)"
+            }
+          ]
+        },
+        {
+          "label": "참가 신청",
+          "labelEn": "Registration",
+          "value": "2026년 12월 10일(목) 15:00까지 · 포스터의 QR 코드로 신청",
+          "valueEn": "By Thu, Dec 10, 2026, 15:00 · Register via the QR code on the poster"
+        },
+        {
+          "label": "시상식",
+          "labelEn": "Awards",
+          "value": "2026년 12월 18일(금) · 국립한국해양대학교 김강희 Hall\n(해사 사이버보안 인사이트데이 중 진행)",
+          "valueEn": "Fri, Dec 18, 2026 · Kim Kang-hee Hall, KMOU\n(held during the Maritime Cybersecurity Insight Day)"
+        },
+        {
+          "label": "문의",
+          "labelEn": "Contact",
+          "value": "정성윤 · syjung@g.kmou.ac.kr · 051-410-7677\nAbhirami · velayudhanabhirami@g.kmou.ac.kr (English only)",
+          "valueEn": "Sungyoon Jung · syjung@g.kmou.ac.kr · +82-51-410-7677\nAbhirami · velayudhanabhirami@g.kmou.ac.kr (English only)"
+        }
+      ],
+      "image": "/images/news/maritime-cyber-challenge-2026.webp",
+      "link": ""
+    },
+    {
+      "id": "2026-maritime-cybersecurity-insight-day",
+      "date": "2026-12-08",
+      "title": "해사 사이버보안 인사이트데이 개최 안내",
+      "titleEn": "Maritime Cybersecurity Insight Day 2026",
+      "content": "해양수산부의 부산 이전과 국립한국해양대학교의 2026년도 정보보호특성화대학 지원사업 선정을 계기로, 해사 사이버안전과 보안 발전을 위해 산·학·연이 미래 해양비전을 공유하는 「해사 사이버보안 인사이트데이」를 개최합니다.",
+      "contentEn": "Marking the relocation of the Ministry of Oceans and Fisheries to Busan and KMOU's selection for the 2026 Information Security Specialized University Program, we are holding the Maritime Cybersecurity Insight Day, where industry, academia, and research institutes share a vision for maritime cyber safety and security.",
+      "details": [
+        {
+          "label": "일시",
+          "labelEn": "Date",
+          "value": "2026년 12월 18일(금) 16:00 – 20:00",
+          "valueEn": "Fri, Dec 18, 2026, 16:00 – 20:00"
+        },
+        {
+          "label": "장소",
+          "labelEn": "Venue",
+          "value": "국립한국해양대학교 김강희 Hall",
+          "valueEn": "Kim Kang-hee Hall, Korea Maritime & Ocean University"
+        },
+        {
+          "label": "주최",
+          "labelEn": "Host",
+          "value": "국립한국해양대학교 해사 정보보호특성화대학 사업단",
+          "valueEn": "KMOU Maritime Information Security Specialized University Program"
+        },
+        {
+          "label": "프로그램",
+          "labelEn": "Program",
+          "items": [
+            {
+              "label": "16:00",
+              "value": "리셉션 · 방명록 서명",
+              "valueEn": "Reception · Guestbook"
+            },
+            {
+              "label": "16:40",
+              "value": "개회사 — 국립한국해양대학교 해양과학기술융합대학장\n축사 — 부산광역시 · 해양수산부",
+              "valueEn": "Opening remarks — Dean, College of Ocean Science and Technology Convergence, KMOU\nCongratulatory remarks — Busan Metropolitan City · Ministry of Oceans and Fisheries"
+            },
+            {
+              "label": "17:00",
+              "value": "해사 사이버보안 경진대회 시상",
+              "valueEn": "Maritime Cyber Security Challenge award ceremony"
+            },
+            {
+              "label": "17:20",
+              "value": "특강 — 국가인공지능전략위원회 송혜자 지역특별위원장",
+              "valueEn": "Special lecture — Hyeja Song, Regional Special Committee Chair, National AI Strategy Committee"
+            },
+            {
+              "label": "18:00",
+              "value": "만찬 · 교류 (교수식당)",
+              "valueEn": "Dinner & networking (Faculty Dining Hall)"
+            },
+            {
+              "label": "20:00",
+              "value": "폐회",
+              "valueEn": "Closing"
+            }
+          ]
+        },
+        {
+          "label": "문의",
+          "labelEn": "Contact",
+          "value": "정성윤 · syjung@g.kmou.ac.kr · 051-410-7677\nAbhirami · velayudhanabhirami@g.kmou.ac.kr (English only)",
+          "valueEn": "Sungyoon Jung · syjung@g.kmou.ac.kr · +82-51-410-7677\nAbhirami · velayudhanabhirami@g.kmou.ac.kr (English only)"
+        }
+      ],
+      "image": "/images/news/maritime-cybersecurity-insight-day-2026.webp",
+      "link": ""
+    },
+    {
+      "id": "2026-k-marine-turtle-skillup",
       "date": "2026-10-31",
       "title": "K-머린터틀 사이버공방 Skill-up 특강 개최",
       "titleEn": "K-Marine Turtle Cyber Offense & Defense Skill-up Program",
-      "content": "연구실이 주관·운영하는 「K-머린터틀 사이버공방 Skill-up Program」을 2026.10.31부터 12.05까지 토요일 13:30~17:30에 진행합니다. 기초반(G2 917호, 2회)에서는 선박 보안(UR E26/E27)과 LLM을 이용한 공격 로그 분석을, 심화반(G2 921호, 4회)에서는 DFIR, 모의해킹, CTFd 웹 해킹을 현업 전문가와 함께 실습합니다. 희망자는 누구나 참여할 수 있으며, 문의는 정성윤(010-9824-5603)에게 해주세요.",
-      "contentEn": "Our lab is organizing and running the K-Marine Turtle Cyber Offense & Defense Skill-up Program on Saturdays, 13:30–17:30, from Oct 31 to Dec 5, 2026. The Basic course (Room G2 917, 2 sessions) covers ship cybersecurity (IACS UR E26/E27) and LLM-based attack log analysis; the Advanced course (Room G2 921, 4 sessions) offers hands-on DFIR, penetration testing, and CTFd-based web hacking with industry experts. Open to anyone interested — contact Sungyoon Jung (+82-10-9824-5603) for details.",
+      "content": "연구실이 주관·운영하는 「K-머린터틀 사이버공방 Skill-up Program」을 진행합니다. 현업 전문가와 함께 선박 보안부터 모의해킹까지 실습합니다.",
+      "contentEn": "Our lab is organizing and running the K-Marine Turtle Cyber Offense & Defense Skill-up Program, with hands-on sessions from ship cybersecurity to penetration testing alongside industry experts.",
+      "details": [
+        {
+          "label": "기간",
+          "labelEn": "Period",
+          "value": "2026년 10월 31일 – 12월 5일 · 토요일 13:30 – 17:30",
+          "valueEn": "Oct 31 – Dec 5, 2026 · Saturdays, 13:30 – 17:30"
+        },
+        {
+          "label": "과정",
+          "labelEn": "Courses",
+          "items": [
+            {
+              "label": "기초반",
+              "labelEn": "Basic",
+              "value": "G2 917호 · 2회\n선박 보안(UR E26/E27), LLM을 이용한 공격 로그 분석",
+              "valueEn": "Room G2 917 · 2 sessions\nShip cybersecurity (IACS UR E26/E27), LLM-based attack log analysis"
+            },
+            {
+              "label": "심화반",
+              "labelEn": "Advanced",
+              "value": "G2 921호 · 4회\nDFIR, 모의해킹, CTFd 웹 해킹 실습",
+              "valueEn": "Room G2 921 · 4 sessions\nHands-on DFIR, penetration testing, CTFd-based web hacking"
+            }
+          ]
+        },
+        {
+          "label": "참가 대상",
+          "labelEn": "Who",
+          "value": "희망자 누구나",
+          "valueEn": "Anyone interested"
+        },
+        {
+          "label": "문의",
+          "labelEn": "Contact",
+          "value": "정성윤 · 010-9824-5603",
+          "valueEn": "Sungyoon Jung · +82-10-9824-5603"
+        }
+      ],
       "image": "/images/news/k-marine-turtle-skillup-2026.webp",
       "link": ""
     },
     {
+      "id": "2026-kiice-fall-best-paper",
       "date": "2026-10-23",
       "title": "정성윤·이대성 교수, 한국정보통신학회 추계종합학술대회 우수논문상 수상",
       "titleEn": "Sungyoon Jung & Prof. Daesung Lee Receive Best Paper Award at KIICE Fall Conference",
@@ -20,6 +206,7 @@
       "link": ""
     },
     {
+      "id": "2026-website-launch",
       "date": "2026-08-27",
       "title": "연구실 홈페이지 오픈",
       "titleEn": "Lab Website Launched",
@@ -28,6 +215,7 @@
       "link": ""
     },
     {
+      "id": "2026-kiice-excellent-paper",
       "date": "2026",
       "title": "이대성 교수 Excellent Paper Award 수상",
       "titleEn": "Prof. Daesung Lee Receives Excellent Paper Award",
@@ -36,6 +224,7 @@
       "link": ""
     },
     {
+      "id": "2025-kiice-excellent-paper",
       "date": "2025",
       "title": "이대성 교수 Excellent Paper Award 수상",
       "titleEn": "Prof. Daesung Lee Receives Excellent Paper Award",
@@ -44,6 +233,7 @@
       "link": ""
     },
     {
+      "id": "2025-kiice-best-paper",
       "date": "2025",
       "title": "이대성 교수 우수논문상 수상",
       "titleEn": "Prof. Daesung Lee Receives Best Paper Award",
@@ -52,6 +242,7 @@
       "link": ""
     },
     {
+      "id": "2024-kiice-best-paper",
       "date": "2024",
       "title": "이대성 교수 우수논문상 수상",
       "titleEn": "Prof. Daesung Lee Receives Best Paper Award",

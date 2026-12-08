@@ -32,7 +32,8 @@ function applySiteFields(site) {
 }
 
 function setActiveNav() {
-  const path = window.location.pathname.split("/").pop() || "index.html";
+  // A page can claim a menu item via <body data-nav="news.html"> (e.g. detail pages).
+  const path = document.body.dataset.nav || window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".main-nav > ul > li").forEach((li) => {
     const link = li.querySelector(":scope > a");
     if (link && link.getAttribute("href").endsWith(path)) {
